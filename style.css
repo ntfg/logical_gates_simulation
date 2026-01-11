@@ -1,0 +1,136 @@
+body {
+    display: flex;
+    font-family: sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#sidebar {
+    width: 150px;
+    padding: 15px;
+    background-color: #f4f4f4;
+    border-right: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#workspace {
+    flex-grow: 1;
+    position: relative;
+    background-color: #eee;
+    overflow: hidden;
+}
+
+#connection-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* pointer-events: none; для svg контейнера, но для линий — нет */
+}
+
+/* Стиль для интерактивных линий */
+.connection-line {
+    stroke: black;
+    stroke-width: 5; /* Увеличиваем ширину для удобства клика */
+    pointer-events: all; /* Делаем линию кликабельной */
+    cursor: pointer;
+    transition: stroke 0.1s;
+}
+
+.connection-line:hover {
+    stroke: red;
+}
+
+#truth-table-container {
+    width: 250px;
+    padding: 15px;
+    background-color: #fff;
+    border-left: 1px solid #ccc;
+    overflow-y: auto;
+}
+
+/* Стили для логических блоков */
+.logic-block {
+    position: absolute;
+    background-color: #fff;
+    border: 2px solid #333;
+    padding: 10px;
+    text-align: center;
+    cursor: move;
+    min-width: 50px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.or-gate, .and-gate {
+    height: 70px;
+    padding: 5px 10px;
+}
+.not-gate {
+    height: 40px;
+}
+
+.io-block {
+    height: 30px;
+}
+
+.state-0 {
+    background-color: #ffcccc !important;
+    border-color: red !important;
+}
+
+.state-1 {
+    background-color: #ccffcc !important;
+    border-color: green !important;
+}
+
+#trash-can {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px; 
+    background-color: #333;
+    color: white;
+    text-align: center;
+    line-height: 50px;
+    font-size: 1.2em;
+    z-index: 100; 
+    border-top: 3px dashed #ff4d4d;
+}
+
+/* Порты */
+.input-port, .output-port {
+    width: 10px;
+    height: 10px;
+    background-color: blue;
+    border-radius: 50%;
+    position: absolute;
+    cursor: crosshair;
+    z-index: 10; 
+    pointer-events: all;
+}
+
+.input-port {
+    left: -5px; 
+}
+
+.output-port {
+    right: -5px; 
+}
+
+/* Счетчик входов */
+#input-counter {
+    font-weight: bold;
+    color: #555;
+    margin-top: -5px;
+    margin-bottom: 5px;
+    text-align: center;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Симулятор Логических Вентилей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="sidebar">
+        <h3>Блоки</h3>
+        <button id="add-input">Вход (A/B/C)</button>
+        <button id="add-or">ИЛИ</button>
+        <button id="add-and">И</button>
+        <button id="add-not">НЕ</button>
+        <button id="add-output">Выход (Z)</button>
+        <hr>
+        <button id="calculate">Рассчитать Таблицу Истинности</button>
+    </div>
+
+    <div id="workspace">
+        <svg id="connection-layer"></svg>
+    </div>
+
+    <div id="truth-table-container">
+        <h3>Таблица Истинности</h3>
+        <table id="truth-table">
+            <thead>
+                <tr></tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    
+    <div id="trash-can">
+        🗑️ Перетащите сюда блок для удаления
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
